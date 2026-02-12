@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # --- Banco de Dados Relacional (Core) ---
+  postgres:
+    image: postgres:16-alpine
+    container_name: dispia_postgres
+    ports:
+      - "5434:5434"
+    environment:
+      POSTGRES_USER: dispia_admin
+      POSTGRES_PASSWORD: dispia_password_secure
+      POSTGRES_DB: dispia_core
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # --- Filas e Cache ---
+  redis:
+    image: redis:7-alpine
+    container_name: dispia_redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes --requirepass dispia_redis_secure
+    volumes:
+      - redis_data:/data
+
+  # --- Object Storage (Simula S3 Amazon) ---
+  minio:
+    image: minio/minio
+    container_name: dispia_minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: dispia_minio_admin
+      MINIO_ROOT_PASSWORD: dispia_minio_password
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:

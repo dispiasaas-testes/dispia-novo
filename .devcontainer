@@ -1,0 +1,27 @@
+{
+  "name": "DispIA Monorepo Stack",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-20-bullseye",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "enableNonRootDocker": "true",
+      "moby": "true"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "rvest.vs-code-prettier-eslint",
+        "ms-azuretools.vscode-docker",
+        "prisma.prisma",
+        "humao.rest-client"
+      ]
+    }
+  },
+  "forwardPorts": [3000, 3001, 5432, 5434, 6379, 8080],
+  "postCreateCommand": "npm install -g turbo @nestjs/cli && npm install",
+  "remoteUser": "node"
+}
